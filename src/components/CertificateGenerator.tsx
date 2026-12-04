@@ -85,12 +85,10 @@ export default function CertificateGenerator({
     const name = document.getElementById("ov-name");
     if (name) fitText(name, 11, 4.5);
 
-    ["ov-reg", "ov-course", "ov-duration", "ov-grade", "ov-centre", "ov-awarded"].forEach(
-      (id) => {
-        const el = document.getElementById(id);
-        if (el) fitText(el, 4.6, 2.6);
-      },
-    );
+    ["ov-reg", "ov-course", "ov-duration", "ov-grade", "ov-centre", "ov-awarded"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) fitText(el, 4.6, 2.6);
+    });
   }, [data]);
 
   useEffect(() => {
@@ -232,10 +230,7 @@ export default function CertificateGenerator({
           />
 
           {qr ? (
-            <div
-              className="cert-qr"
-              style={{ top: "42mm", left: "161mm", width: "18mm" }}
-            >
+            <div className="cert-qr" style={{ top: "42mm", left: "161mm", width: "18mm" }}>
               <img src={qr} alt="Certificate verification QR code" />
             </div>
           ) : null}

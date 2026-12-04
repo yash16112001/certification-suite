@@ -26,7 +26,6 @@ export type CertificateInput = {
   awarded_on: string;
 };
 
-
 // ---- Offline fallback -------------------------------------------------------
 // If the Supabase backend is unreachable ("Failed to fetch"), certificates are kept
 // in this browser's localStorage so generation, preview and PDF download still work.
@@ -60,7 +59,9 @@ export async function syncLocalCertificates() {
   const local = readLocal();
   if (!local.length) return 0;
   const rows = local.map(({ _savedLocallyOnly, _localReason, ...r }) => r);
-  const { error } = await supabase.from("certificates").upsert(rows, { onConflict: "certificate_id" });
+  const { error } = await supabase
+    .from("certificates")
+    .upsert(rows, { onConflict: "certificate_id" });
   if (error) throw error;
   writeLocal([]);
   return rows.length;
@@ -125,10 +126,7 @@ export async function setCertificateStatus(id: string, status: string) {
     writeLocal(local.map((r) => (r.id === id ? { ...r, status } : r)));
     return;
   }
-  const { error } = await supabase
-    .from("certificates")
-    .update({ status })
-    .eq("id", id);
+  const { error } = await supabase.from("certificates").update({ status }).eq("id", id);
   if (error) throw error;
 }
 

@@ -13,7 +13,8 @@ export default {
   async fetch(request) {
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
     const url = new URL(request.url);
-    if (!/^\/(rest|auth)\/v1\//.test(url.pathname)) return new Response("Not found", { status: 404 });
+    if (!/^\/(rest|auth)\/v1\//.test(url.pathname))
+      return new Response("Not found", { status: 404 });
     const upstream = await fetch(SUPABASE_ORIGIN + url.pathname + url.search, {
       method: request.method,
       headers: request.headers,

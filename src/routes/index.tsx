@@ -55,9 +55,7 @@ function DashboardPage() {
   });
 
   const today = new Date().toDateString();
-  const generatedToday = data.filter(
-    (c) => new Date(c.created_at).toDateString() === today,
-  ).length;
+  const generatedToday = data.filter((c) => new Date(c.created_at).toDateString() === today).length;
   const students = new Set(data.map((c) => c.student_id.trim().toLowerCase())).size;
   const valid = data.filter((c) => c.status === "valid").length;
   const recent = data.slice(0, 6);

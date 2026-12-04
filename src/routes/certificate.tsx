@@ -26,7 +26,9 @@ class PdfExportError extends Error {
 }
 
 const nextPaint = () =>
-  new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+  new Promise<void>((resolve) =>
+    requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+  );
 
 async function waitForCertificateAssets(certificate: HTMLElement) {
   try {
@@ -67,7 +69,11 @@ async function waitForCertificateAssets(certificate: HTMLElement) {
     );
     await nextPaint();
   } catch (error) {
-    throw new PdfExportError("assets", "Certificate artwork or fonts did not finish loading.", error);
+    throw new PdfExportError(
+      "assets",
+      "Certificate artwork or fonts did not finish loading.",
+      error,
+    );
   }
 }
 
@@ -106,7 +112,7 @@ async function captureCertificate(certificate: HTMLElement) {
 
 export const Route = createFileRoute("/certificate")({
   validateSearch: (search: Record<string, unknown>): Search => ({
-    cert: typeof search['cert'] === "string" ? (search['cert'] as string) : undefined,
+    cert: typeof search["cert"] === "string" ? (search["cert"] as string) : undefined,
   }),
   head: () => ({
     meta: [
@@ -192,7 +198,10 @@ function CertificatePage() {
   }, [cert]);
 
   const data = useMemo(() => toCertificateData(form), [form]);
-  const verifyUrl = saved && origin ? `${origin}${import.meta.env.BASE_URL.replace(/\/$/, "")}/verify/${saved.certificate_id}` : undefined;
+  const verifyUrl =
+    saved && origin
+      ? `${origin}${import.meta.env.BASE_URL.replace(/\/$/, "")}/verify/${saved.certificate_id}`
+      : undefined;
 
   const update = (key: keyof typeof EMPTY, value: string) => {
     setForm((current) => ({ ...current, [key]: value }));
@@ -222,7 +231,12 @@ function CertificatePage() {
     } catch (error) {
       console.error("Certificate generation failed:", error);
       // Supabase errors are plain objects (not Error instances), so read message/code/hint generically.
-      const e = error as { message?: string; code?: string; details?: string; hint?: string } | null;
+      const e = error as {
+        message?: string;
+        code?: string;
+        details?: string;
+        hint?: string;
+      } | null;
       const parts = [e?.message, e?.code && `code ${e.code}`, e?.details, e?.hint].filter(Boolean);
       const detail = parts.length ? ` (${parts.join(" | ")})` : "";
       toast.error(`Could not save the certificate. Please try again.${detail}`);
@@ -280,7 +294,11 @@ function CertificatePage() {
           link.click();
           link.remove();
         } catch (error) {
-          throw new PdfExportError("download", "The browser could not start the PDF download.", error);
+          throw new PdfExportError(
+            "download",
+            "The browser could not start the PDF download.",
+            error,
+          );
         } finally {
           window.setTimeout(() => URL.revokeObjectURL(objectUrl), 10_000);
         }
@@ -365,8 +383,8 @@ function CertificatePage() {
 
           {saved ? (
             <p className="mt-4 rounded-lg bg-primary/5 px-3 py-2.5 text-xs text-muted-foreground">
-              Saved as <span className="font-semibold text-foreground">{saved.certificate_id}</span>.
-              The QR code on the certificate opens{" "}
+              Saved as <span className="font-semibold text-foreground">{saved.certificate_id}</span>
+              . The QR code on the certificate opens{" "}
               <span className="font-medium">/verify/{saved.certificate_id}</span>.
             </p>
           ) : (

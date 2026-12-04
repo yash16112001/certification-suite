@@ -61,9 +61,7 @@ export default function AppShell({
         <div className="mt-8 flex-1">
           <NavLinks />
         </div>
-        <p className="text-[11px] text-muted-foreground">
-          Verified certificates by TechnoGlobe
-        </p>
+        <p className="text-[11px] text-muted-foreground">Verified certificates by TechnoGlobe</p>
       </aside>
 
       {open ? (
@@ -99,9 +97,7 @@ export default function AppShell({
             </button>
             <div>
               <h1 className="text-lg font-semibold tracking-tight sm:text-xl">{title}</h1>
-              {description ? (
-                <p className="text-sm text-muted-foreground">{description}</p>
-              ) : null}
+              {description ? <p className="text-sm text-muted-foreground">{description}</p> : null}
             </div>
           </div>
           {actions ? <div className="flex flex-wrap gap-2">{actions}</div> : null}

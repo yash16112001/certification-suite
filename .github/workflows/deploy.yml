@@ -37,7 +37,14 @@ jobs:
             echo "VITE_BASE=/$REPO/" >> "$GITHUB_ENV"
           fi
 
+      - name: Typecheck
+        run: npx tsc --noEmit
+
       - name: Build
+        env:
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          VITE_SUPABASE_PROXY_URL: ${{ vars.VITE_SUPABASE_PROXY_URL }}
         run: npm run build
 
       - name: SPA fallback + disable Jekyll
