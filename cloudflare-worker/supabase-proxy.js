@@ -1,7 +1,7 @@
 // OPTIONAL: Cloudflare Worker that forwards requests to Supabase.
 // Only needed if some users' ISPs block *.supabase.co.
 // Deploy it, then set the repo variable/secret VITE_SUPABASE_PROXY_URL to the worker URL.
-const SUPABASE_ORIGIN = "https://sjoqkhhghghorxtncsbt.supabase.co";
+const SUPABASE_ORIGIN = "https://lwiwrkcfizhyomudqjsr.supabase.co";
 
 const CORS = {
   "access-control-allow-origin": "*",

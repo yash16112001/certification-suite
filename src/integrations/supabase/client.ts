@@ -35,8 +35,8 @@ function createSupabaseClient() {
   // Fall back to process.env for SSR (server-side rendering)
   // The URL and publishable key are public by design (they ship to every browser),
   // so hardcoded fallbacks make deployment work even when the host doesn't inject env vars.
-  const FALLBACK_SUPABASE_URL = "https://sjoqkhhghghorxtncsbt.supabase.co";
-  const FALLBACK_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_yGQTqxu--Xxp_FYc3pKpzw_-jYf5k9H";
+  const FALLBACK_SUPABASE_URL = "https://lwiwrkcfizhyomudqjsr.supabase.co";
+  const FALLBACK_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Vz-Zqch7W0F_gIBI-FNzYA_6znpRsX9";
   const hasProcessEnv = typeof process !== "undefined" && !!process.env;
   // Static hosting (GitHub Pages) has no server-side proxy. If your network blocks
   // *.supabase.co, set VITE_SUPABASE_PROXY_URL to a proxy you control

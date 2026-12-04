@@ -98,6 +98,9 @@ export async function createCertificate(input: CertificateInput) {
       .select()
       .single();
     if (error) throw error;
+    syncLocalCertificates().catch((syncErr) =>
+      console.warn("Could not sync pending local certificates:", syncErr),
+    );
     return { ...(data as CertificateRecord), _savedLocallyOnly: false };
   } catch (e) {
     console.warn("Supabase save failed, saving locally instead:", e);
@@ -130,7 +133,8 @@ export async function setCertificateStatus(id: string, status: string) {
   if (error) throw error;
 }
 
-export async function getCertificateByCertId(certificateId: string) {
+export async function getCertificateByCertId(rawCertificateId: string) {
+  const certificateId = rawCertificateId.trim();
   try {
     const { data, error } = await supabase
       .from("certificates")
